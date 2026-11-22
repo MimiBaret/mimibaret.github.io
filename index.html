@@ -931,9 +931,33 @@
     <!-- Conteneur centré -->
     <div id="lightboxContent" class="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center justify-center" onclick="event.stopPropagation()">
       <div class="w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/10 flex flex-col">
-        <!-- Zone Image -->
-        <div class="relative w-full bg-[#fbf2f4] min-h-[320px] sm:min-h-[480px] max-h-[72vh] flex items-center justify-center overflow-hidden">
-          <img id="lightboxImage" src="" alt="Visuel de projet agrandi" class="w-full h-full object-contain max-h-[72vh]">
+        <!-- Zone Image avec outil de zoom & déplacement -->
+        <div id="lightboxViewport" class="relative w-full bg-[#fbf2f4] h-[60vh] sm:h-[72vh] flex items-center justify-center overflow-hidden select-none touch-none cursor-zoom-in">
+          <img id="lightboxImage" src="" alt="Visuel de projet agrandi" draggable="false"
+               class="max-w-full max-h-full w-auto h-auto object-contain pointer-events-none will-change-transform">
+
+          <!-- Barre d'outils de zoom -->
+          <div id="lightboxZoomControls"
+               onclick="event.stopPropagation()"
+               onpointerdown="event.stopPropagation()"
+               class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-2 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/15 shadow-lg">
+            <button type="button" id="zoomOutBtn" onclick="stepZoom(-0.5)" aria-label="Dézoomer"
+                    class="w-8 h-8 rounded-full hover:bg-white/15 active:bg-brand-pink flex items-center justify-center transition-colors disabled:opacity-35 disabled:pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM7 10h6"></path>
+              </svg>
+            </button>
+            <button type="button" id="zoomResetBtn" onclick="resetZoom()" title="Réinitialiser le zoom (0)"
+                    class="px-2.5 h-8 rounded-full hover:bg-white/15 text-xs font-mono font-medium min-w-[3.5rem] text-center transition-colors">
+              100%
+            </button>
+            <button type="button" id="zoomInBtn" onclick="stepZoom(0.5)" aria-label="Zoomer"
+                    class="w-8 h-8 rounded-full hover:bg-white/15 active:bg-brand-pink flex items-center justify-center transition-colors disabled:opacity-35 disabled:pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path>
+              </svg>
+            </button>
+          </div>
         </div>
         <!-- Barre de légende épurée -->
         <div class="px-6 py-4 bg-white border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left">
@@ -942,7 +966,7 @@
             <h4 id="lightboxTitle" class="text-sm sm:text-base font-bold text-black">Titre de la maquette</h4>
             <p id="lightboxDesc" class="text-xs text-black/60">Détails du document</p>
           </div>
-          <span class="text-xs text-black/40 font-mono self-start sm:self-auto hidden sm:block">Appuyez sur Échap pour fermer</span>
+          <span class="text-xs text-black/40 font-mono self-start sm:self-auto hidden sm:block">Molette ou clic pour zoomer · Glisser pour déplacer · Échap pour fermer</span>
         </div>
       </div>
     </div>
@@ -967,12 +991,152 @@
       });
     }
 
-    // Gestion de la Lightbox
+    // Gestion de la Lightbox + Outil de Zoom & Déplacement
     const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxViewport = document.getElementById('lightboxViewport');
     const lightboxImage = document.getElementById('lightboxImage');
     const lightboxTag = document.getElementById('lightboxTag');
     const lightboxTitle = document.getElementById('lightboxTitle');
     const lightboxDesc = document.getElementById('lightboxDesc');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+
+    const ZOOM_MIN = 1;
+    const ZOOM_MAX = 6;
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isPanning = false;
+    let hasMoved = false;
+    let startPointerX = 0;
+    let startPointerY = 0;
+    let startPanX = 0;
+    let startPanY = 0;
+
+    function clampPan(x, y, scale) {
+      if (!lightboxViewport || !lightboxImage || scale <= 1) {
+        return { x: 0, y: 0 };
+      }
+      const rect = lightboxViewport.getBoundingClientRect();
+      const maxX = Math.max(0, (lightboxImage.offsetWidth * scale - rect.width) / 2);
+      const maxY = Math.max(0, (lightboxImage.offsetHeight * scale - rect.height) / 2);
+      return {
+        x: Math.min(maxX, Math.max(-maxX, x)),
+        y: Math.min(maxY, Math.max(-maxY, y))
+      };
+    }
+
+    function updateZoomUI(animate = false) {
+      if (!lightboxImage || !lightboxViewport) return;
+      lightboxImage.style.transition = animate ? 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      lightboxImage.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoomScale})`;
+
+      if (zoomScale > 1) {
+        lightboxViewport.classList.remove('cursor-zoom-in', 'cursor-grab', 'cursor-grabbing');
+        lightboxViewport.classList.add(isPanning ? 'cursor-grabbing' : 'cursor-grab');
+      } else {
+        lightboxViewport.classList.remove('cursor-grab', 'cursor-grabbing');
+        lightboxViewport.classList.add('cursor-zoom-in');
+      }
+
+      if (zoomResetBtn) zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      if (zoomOutBtn) zoomOutBtn.disabled = zoomScale <= ZOOM_MIN;
+      if (zoomInBtn) zoomInBtn.disabled = zoomScale >= ZOOM_MAX;
+    }
+
+    function setZoom(newScale, clientX = null, clientY = null, animate = false) {
+      const clampedScale = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, newScale));
+      if (clampedScale <= 1) {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        updateZoomUI(animate);
+        return;
+      }
+
+      if (clientX !== null && clientY !== null && lightboxViewport) {
+        const rect = lightboxViewport.getBoundingClientRect();
+        const dx = clientX - (rect.left + rect.width / 2);
+        const dy = clientY - (rect.top + rect.height / 2);
+        const ratio = clampedScale / zoomScale;
+        const clamped = clampPan(dx - (dx - panX) * ratio, dy - (dy - panY) * ratio, clampedScale);
+        panX = clamped.x;
+        panY = clamped.y;
+      } else {
+        const ratio = clampedScale / zoomScale;
+        const clamped = clampPan(panX * ratio, panY * ratio, clampedScale);
+        panX = clamped.x;
+        panY = clamped.y;
+      }
+
+      zoomScale = clampedScale;
+      updateZoomUI(animate);
+    }
+
+    function stepZoom(delta) {
+      setZoom(zoomScale + delta, null, null, true);
+    }
+
+    function resetZoom() {
+      setZoom(1, null, null, true);
+    }
+
+    if (lightboxViewport) {
+      lightboxViewport.addEventListener('wheel', (e) => {
+        if (!lightboxModal || lightboxModal.classList.contains('hidden')) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.2 : 1 / 1.2;
+        setZoom(zoomScale * factor, e.clientX, e.clientY, false);
+      }, { passive: false });
+
+      lightboxViewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        isPanning = true;
+        hasMoved = false;
+        startPointerX = e.clientX;
+        startPointerY = e.clientY;
+        startPanX = panX;
+        startPanY = panY;
+        lightboxViewport.setPointerCapture(e.pointerId);
+        if (zoomScale > 1) updateZoomUI(false);
+      });
+
+      lightboxViewport.addEventListener('pointermove', (e) => {
+        if (!isPanning) return;
+        const dx = e.clientX - startPointerX;
+        const dy = e.clientY - startPointerY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+          hasMoved = true;
+        }
+        if (zoomScale > 1) {
+          const clamped = clampPan(startPanX + dx, startPanY + dy, zoomScale);
+          panX = clamped.x;
+          panY = clamped.y;
+          updateZoomUI(false);
+        }
+      });
+
+      const endPan = (e) => {
+        if (!isPanning) return;
+        isPanning = false;
+        if (lightboxViewport.hasPointerCapture(e.pointerId)) {
+          lightboxViewport.releasePointerCapture(e.pointerId);
+        }
+        if (!hasMoved) {
+          if (zoomScale <= 1) {
+            setZoom(2.5, e.clientX, e.clientY, true);
+          } else {
+            resetZoom();
+          }
+        } else {
+          updateZoomUI(false);
+        }
+      };
+
+      lightboxViewport.addEventListener('pointerup', endPan);
+      lightboxViewport.addEventListener('pointercancel', endPan);
+    }
 
     function openLightbox(tag, title, desc, imageUrl) {
       if (!lightboxModal) return;
@@ -980,6 +1144,11 @@
       lightboxTitle.textContent = title;
       lightboxDesc.textContent = desc;
       lightboxImage.src = imageUrl;
+
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      updateZoomUI(false);
 
       lightboxModal.classList.remove('hidden');
       lightboxModal.classList.add('flex');
@@ -996,6 +1165,10 @@
         lightboxModal.classList.remove('flex');
         lightboxModal.classList.add('hidden');
         lightboxImage.src = '';
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        updateZoomUI(false);
         document.body.style.overflow = '';
       }, 300);
     }
@@ -1009,8 +1182,18 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+      if (!lightboxModal || lightboxModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
         closeLightbox();
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        stepZoom(0.5);
+      } else if (e.key === '-') {
+        e.preventDefault();
+        stepZoom(-0.5);
+      } else if (e.key === '0') {
+        e.preventDefault();
+        resetZoom();
       }
     });
 
