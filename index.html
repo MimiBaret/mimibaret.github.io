@@ -462,7 +462,7 @@
               <div class="text-center py-4 z-10">
                 <h5 class="text-xs font-bold text-black tracking-wide">Maquette d’interface</h5>
               </div>
-              <figcaption class="text-xs font-mono text-black/40 text-right z-10">[ Agrandir ]</figcaption>
+              <div aria-hidden="true"></div>
             </figure>
 
             <figure onclick="openLightbox('02.2 · Maquette d’interface', 'Maquette d’interface', '', 'https://placehold.co/1600x1000/fbf2f4/f05a91?text=Maquette+d%E2%80%99interface+2')"
@@ -476,7 +476,7 @@
               <div class="text-center py-4 z-10">
                 <h5 class="text-xs font-bold text-black tracking-wide">Maquette d’interface</h5>
               </div>
-              <figcaption class="text-xs font-mono text-black/40 text-right z-10">[ Agrandir ]</figcaption>
+              <div aria-hidden="true"></div>
             </figure>
           </div>
 
@@ -495,7 +495,7 @@
             <div class="text-center py-4 z-10">
               <h5 class="text-xs font-bold text-black tracking-wide">Mock-up Web</h5>
             </div>
-            <figcaption class="text-xs font-mono text-black/40 text-right z-10">[ Agrandir ]</figcaption>
+            <div aria-hidden="true"></div>
           </figure>
 
           <figure onclick="openLightbox('02.4 · Mock-up mobile', 'Mock-up mobile', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Mock-up+mobile')"
@@ -509,7 +509,7 @@
             <div class="text-center py-4 z-10">
               <h5 class="text-xs font-bold text-black tracking-wide">Mock-up mobile</h5>
             </div>
-            <figcaption class="text-xs font-mono text-black/40 text-right z-10">[ Agrandir ]</figcaption>
+            <div aria-hidden="true"></div>
           </figure>
         </div>
 
@@ -553,41 +553,82 @@
           </div>
         </div>
 
-        <!-- Composition centrée : Affiche finale à gauche et texte éditorial centré verticalement à droite, suivis des 2 visuels en dessous -->
-        <div class="max-w-6xl mx-auto space-y-12 lg:space-y-16">
-          
-          <!-- Rangée supérieure centrée (items-center) : Version finale à gauche + Texte éditorial à droite -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            <!-- Colonne gauche (5 colonnes) : Visuel grand format de la version finale -->
-            <div class="lg:col-span-5">
-              <figure onclick="openLightbox('03.2 · Version finale', 'Version finale', 'Affiche grand format — Profils de coparentalité (JEFAR)', 'images/Final_JEFAR_Expo_Impression_GroupeMHC_Equipe2.jpg')"
-                      class="rounded-2xl bg-white border border-black/10 group transition-all duration-300 hover:shadow-xl cursor-zoom-in relative overflow-hidden">
-                <img src="images/Final_JEFAR_Expo_Impression_GroupeMHC_Equipe2.jpg"
-                     alt="03.2 · Version finale — Affiche grand format sur les profils de coparentalité"
-                     class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.015]">
-                <div class="absolute top-4 inset-x-4 flex items-center justify-between z-10 pointer-events-none">
-                  <span class="text-xs font-bold tracking-wide bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded text-black shadow-sm">
-                    03.2 · Version finale
-                  </span>
-                  <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                  </span>
-                </div>
-                <figcaption class="absolute bottom-4 right-4 text-xs font-mono bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded text-black/70 shadow-sm z-10 pointer-events-none">[ Agrandir ]</figcaption>
-              </figure>
+        <!-- 1. Rangée supérieure : 03.1 Version finale à gauche + 03.2 & 03.3 empilées à droite -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+          <figure onclick="openLightbox('03.1 · Version finale', 'Version finale', 'Affiche grand format — Profils de coparentalité (JEFAR)', 'images/Final_JEFAR_Expo_Impression_GroupeMHC_Equipe2.jpg')"
+                  class="aspect-[5994/7606] rounded-2xl bg-white border border-black/10 group transition-all duration-300 hover:shadow-xl cursor-zoom-in relative overflow-hidden">
+            <img src="images/Final_JEFAR_Expo_Web.jpg"
+                 alt="03.1 · Version finale — Affiche grand format sur les profils de coparentalité"
+                 class="w-full h-full object-cover block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+            <div class="absolute top-4 inset-x-4 flex items-center justify-between z-10 pointer-events-none">
+              <span class="text-xs font-bold tracking-wide bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded text-black shadow-sm">
+                03.1 · Version finale
+              </span>
+              <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+              </span>
             </div>
+          </figure>
 
-            <!-- Colonne droite (7 colonnes) : Cartel éditorial continu centré verticalement -->
-            <div class="lg:col-span-7">
-              <div class="border-l-2 border-brand-pink/45 pl-6 sm:pl-8 space-y-8 font-light">
+          <div class="grid grid-rows-2 gap-6 sm:gap-8">
+            <figure onclick="openLightbox('03.2 · Zoom sur les pictogrammes', 'Zoom sur les pictogrammes', '', 'https://placehold.co/1600x1000/fbf2f4/f05a91?text=Zoom+sur+les+pictogrammes')"
+                    class="placeholder-pattern aspect-[16/10] lg:aspect-auto lg:h-full rounded-2xl p-6 flex flex-col justify-between border border-black/10 group transition-all duration-300 hover:shadow-xl cursor-zoom-in relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="text-xs font-bold tracking-wide bg-white/90 px-2.5 py-1 rounded text-black shadow-sm">
+                  03.2 · Zoom sur les pictogrammes
+                </span>
+                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                </span>
+              </div>
+              <div class="text-center py-4 z-10">
+                <h5 class="text-xs font-bold text-black tracking-wide">Zoom sur les pictogrammes</h5>
+              </div>
+              <div aria-hidden="true"></div>
+            </figure>
+
+            <figure onclick="openLightbox('03.3 · Zoom sur le graphique', 'Zoom sur le graphique', '', 'https://placehold.co/1600x1000/fbf2f4/f05a91?text=Zoom+sur+le+graphique')"
+                    class="placeholder-pattern aspect-[16/10] lg:aspect-auto lg:h-full rounded-2xl p-6 flex flex-col justify-between border border-black/10 group transition-all duration-300 hover:shadow-xl cursor-zoom-in relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="text-xs font-bold tracking-wide bg-white/90 px-2.5 py-1 rounded text-black shadow-sm">
+                  03.3 · Zoom sur le graphique
+                </span>
+                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                </span>
+              </div>
+              <div class="text-center py-4 z-10">
+                <h5 class="text-xs font-bold text-black tracking-wide">Zoom sur le graphique</h5>
+              </div>
+              <div aria-hidden="true"></div>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 2. Cartel éditorial dépliable : bouton "En savoir plus" sous la rangée supérieure -->
+        <div data-accordion class="mt-10">
+          <div class="flex justify-center">
+            <button type="button"
+                    onclick="toggleAccordion(this)"
+                    aria-expanded="false"
+                    class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-black text-white hover:bg-brand-pink hover:text-white text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-sm group focus:outline-none">
+              <span class="accordion-label">En savoir plus</span>
+              <svg class="accordion-arrow w-4 h-4 text-white transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="pt-8 grid grid-cols-1 lg:grid-cols-3 gap-8 font-light">
                 
-                <!-- Description du projet -->
-                <div>
+                <!-- Colonne 1 : Description du projet -->
+                <div class="border-t-2 border-brand-pink/45 pt-5">
                   <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
                     Description du projet
                   </h4>
-                  <div class="space-y-4 text-neutral-700 leading-relaxed max-w-prose">
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
                     <p>
                       Ce projet, réalisé en collaboration avec Maëli Morneau, consistait à créer une affiche grand format à partir d’articles de recherche portant sur les profils de coparentalité dans la population québécoise de parents d’un enfant de trois mois.
                     </p>
@@ -597,12 +638,12 @@
                   </div>
                 </div>
 
-                <!-- Démarche -->
-                <div>
+                <!-- Colonne 2 : Démarche -->
+                <div class="border-t-2 border-brand-pink/45 pt-5">
                   <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
                     Démarche
                   </h4>
-                  <div class="space-y-4 text-neutral-700 leading-relaxed max-w-prose">
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
                     <p>
                       Nous avons d’abord lu, analysé et schématisé les articles de recherche afin d’en dégager les informations essentielles, les concepts clés et les liens entre ceux-ci. Cette étape nous a permis d’explorer différentes pistes de visualisation pour traduire les profils de coparentalité en représentations visuelles concrètes.
                     </p>
@@ -615,12 +656,12 @@
                   </div>
                 </div>
 
-                <!-- Ma contribution -->
-                <div>
+                <!-- Colonne 3 : Ma contribution -->
+                <div class="border-t-2 border-brand-pink/45 pt-5">
                   <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
                     Ma contribution
                   </h4>
-                  <div class="space-y-4 text-neutral-700 leading-relaxed max-w-prose">
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
                     <p>
                       J’ai participé à l’ensemble du processus, de l’analyse et de la schématisation des articles de recherche à l’élaboration des concepts visuels, la structuration et la hiérarchisation de l’information, la réalisation graphique de l’affiche, les tests de lisibilité et la validation du contenu, jusqu’à la présentation du projet devant jury.
                     </p>
@@ -629,44 +670,42 @@
 
               </div>
             </div>
-
           </div>
+        </div>
 
-          <!-- Rangée inférieure centrée : Les 2 autres visuels côte à côte en dessous de l'ensemble -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-            <figure onclick="openLightbox('03.1 · Phase 1', 'Phase 1', '', 'https://placehold.co/1800x1200/fbf2f4/f05a91?text=Phase+1')"
-                    class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between border border-black/10 group transition-all duration-300 hover:shadow-xl cursor-zoom-in relative overflow-hidden">
-              <div class="flex items-center justify-between z-10">
-                <span class="text-xs font-bold tracking-wide bg-white/90 px-2.5 py-1 rounded text-black shadow-sm">
-                  03.1 · Phase 1
-                </span>
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Phase 1</h5>
-              </div>
-              <figcaption class="text-xs text-black/40 font-mono text-right z-10">[ Agrandir ]</figcaption>
-            </figure>
+        <!-- 3. Rangée inférieure : 03.4 et 03.5 côte à côte -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+          <figure onclick="openLightbox('03.4 · Phase 1', 'Phase 1', '', 'https://placehold.co/1800x1200/fbf2f4/f05a91?text=Phase+1')"
+                  class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between border border-black/10 group transition-all duration-300 hover:shadow-xl cursor-zoom-in relative overflow-hidden">
+            <div class="flex items-center justify-between z-10">
+              <span class="text-xs font-bold tracking-wide bg-white/90 px-2.5 py-1 rounded text-black shadow-sm">
+                03.4 · Phase 1
+              </span>
+              <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+              </span>
+            </div>
+            <div class="text-center py-4 z-10">
+              <h5 class="text-xs font-bold text-black tracking-wide">Phase 1</h5>
+            </div>
+            <div aria-hidden="true"></div>
+          </figure>
 
-            <figure onclick="openLightbox('03.3 · Mise en contexte', 'Mise en contexte', '', 'https://placehold.co/1800x1200/fbf2f4/f05a91?text=Mise+en+contexte')"
-                    class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between border border-black/10 group transition-all duration-300 hover:shadow-xl cursor-zoom-in relative overflow-hidden">
-              <div class="flex items-center justify-between z-10">
-                <span class="text-xs font-bold tracking-wide bg-white/90 px-2.5 py-1 rounded text-black shadow-sm">
-                  03.3 · Mise en contexte
-                </span>
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Mise en contexte</h5>
-              </div>
-              <figcaption class="text-xs text-black/40 font-mono text-right z-10">[ Agrandir ]</figcaption>
-            </figure>
-          </div>
-
+          <figure onclick="openLightbox('03.5 · Mise en contexte', 'Mise en contexte', '', 'https://placehold.co/1800x1200/fbf2f4/f05a91?text=Mise+en+contexte')"
+                  class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between border border-black/10 group transition-all duration-300 hover:shadow-xl cursor-zoom-in relative overflow-hidden">
+            <div class="flex items-center justify-between z-10">
+              <span class="text-xs font-bold tracking-wide bg-white/90 px-2.5 py-1 rounded text-black shadow-sm">
+                03.5 · Mise en contexte
+              </span>
+              <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+              </span>
+            </div>
+            <div class="text-center py-4 z-10">
+              <h5 class="text-xs font-bold text-black tracking-wide">Mise en contexte</h5>
+            </div>
+            <div aria-hidden="true"></div>
+          </figure>
         </div>
 
       </div>
@@ -722,7 +761,7 @@
             <div class="text-center py-4 z-10">
               <h5 class="text-xs font-bold text-black tracking-wide">Couverture avant et vinyle</h5>
             </div>
-            <figcaption class="text-xs text-black/40 font-mono text-right z-10">[ Agrandir ]</figcaption>
+            <div aria-hidden="true"></div>
           </figure>
 
           <figure onclick="openLightbox('04.2 · Double-page', 'Double-page', '', 'https://placehold.co/1680x1200/fbf2f4/f05a91?text=Double-page+1')"
@@ -736,7 +775,7 @@
             <div class="text-center py-4 z-10">
               <h5 class="text-xs font-bold text-black tracking-wide">Double-page</h5>
             </div>
-            <figcaption class="text-xs text-black/40 font-mono text-right z-10">[ Agrandir ]</figcaption>
+            <div aria-hidden="true"></div>
           </figure>
         </div>
 
@@ -821,7 +860,7 @@
             <div class="text-center py-4 z-10">
               <h5 class="text-xs font-bold text-black tracking-wide">Double-page</h5>
             </div>
-            <figcaption class="text-xs text-black/40 font-mono text-right z-10">[ Agrandir ]</figcaption>
+            <div aria-hidden="true"></div>
           </figure>
 
           <figure onclick="openLightbox('04.4 · Double-page', 'Double-page', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Double-page+3')"
@@ -835,7 +874,7 @@
             <div class="text-center py-4 z-10">
               <h5 class="text-xs font-bold text-black tracking-wide">Double-page</h5>
             </div>
-            <figcaption class="text-xs text-black/40 font-mono text-right z-10">[ Agrandir ]</figcaption>
+            <div aria-hidden="true"></div>
           </figure>
 
           <figure onclick="openLightbox('04.5 · Double-page', 'Double-page', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Double-page+4')"
@@ -849,7 +888,7 @@
             <div class="text-center py-4 z-10">
               <h5 class="text-xs font-bold text-black tracking-wide">Double-page</h5>
             </div>
-            <figcaption class="text-xs text-black/40 font-mono text-right z-10">[ Agrandir ]</figcaption>
+            <div aria-hidden="true"></div>
           </figure>
 
           <figure onclick="openLightbox('04.6 · Couverture arrière et vinyle', 'Couverture arrière et vinyle', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Couverture+arri%C3%A8re+et+vinyle')"
@@ -863,7 +902,7 @@
             <div class="text-center py-4 z-10">
               <h5 class="text-xs font-bold text-black tracking-wide">Couverture arrière et vinyle</h5>
             </div>
-            <figcaption class="text-xs text-black/40 font-mono text-right z-10">[ Agrandir ]</figcaption>
+            <div aria-hidden="true"></div>
           </figure>
         </div>
 
@@ -997,13 +1036,9 @@
           </div>
         </div>
         <!-- Barre de légende épurée -->
-        <div class="px-6 py-4 bg-white border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left">
-          <div>
-            <span id="lightboxTag" class="text-xs font-bold uppercase tracking-wider text-brand-pink block">02.1 · Interface</span>
-            <h4 id="lightboxTitle" class="text-sm sm:text-base font-bold text-black">Titre de la maquette</h4>
-            <p id="lightboxDesc" class="text-xs text-black/60">Détails du document</p>
-          </div>
-          <span class="text-xs text-black/40 font-mono self-start sm:self-auto hidden sm:block">Molette ou clic pour zoomer · Glisser pour déplacer · Échap pour fermer</span>
+        <div class="px-6 py-4 bg-white border-t border-black/10 text-left">
+          <h4 id="lightboxTag" class="text-sm sm:text-base font-bold uppercase tracking-wider text-brand-pink">02.1 · Interface</h4>
+          <p id="lightboxDesc" class="text-xs text-black/60 mt-1 empty:hidden"></p>
         </div>
       </div>
     </div>
@@ -1011,7 +1046,7 @@
 
   <!-- Scripts JavaScript -->
   <script>
-    // Accordéons "En savoir plus" (Section 04)
+    // Accordéons "En savoir plus" (Sections 03 et 04)
     function toggleAccordion(button) {
       const container = button.closest('[data-accordion]');
       if (!container) return;
@@ -1195,7 +1230,7 @@
     function openLightbox(tag, title, desc, imageUrl) {
       if (!lightboxModal) return;
       lightboxTag.textContent = tag;
-      lightboxTitle.textContent = title;
+      if (lightboxTitle) lightboxTitle.textContent = title;
       lightboxDesc.textContent = desc;
       lightboxImage.src = imageUrl;
 
