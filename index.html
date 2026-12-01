@@ -604,76 +604,8 @@
           </figure>
         </div>
 
-        <!-- 2. Cartel éditorial dépliable : bouton "En savoir plus" sous la rangée supérieure -->
-        <div data-accordion class="mt-10">
-          <div class="flex justify-center">
-            <button type="button"
-                    onclick="toggleAccordion(this)"
-                    aria-expanded="false"
-                    class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-black text-white hover:bg-brand-pink hover:text-white text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-sm group focus:outline-none">
-              <span class="accordion-label">En savoir plus</span>
-              <svg class="accordion-arrow w-4 h-4 text-white transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </button>
-          </div>
-
-          <div class="accordion-panel">
-            <div class="accordion-inner">
-              <div class="pt-8 grid grid-cols-1 lg:grid-cols-3 gap-8 font-light">
-                
-                <!-- Colonne 1 : Description du projet -->
-                <div class="border-t-2 border-brand-pink/45 pt-5">
-                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
-                    Description du projet
-                  </h4>
-                  <div class="space-y-4 text-neutral-700 leading-relaxed">
-                    <p>
-                      Ce projet, réalisé en collaboration avec Maëli Morneau, consistait à créer une affiche grand format à partir d’articles de recherche portant sur les profils de coparentalité dans la population québécoise de parents d’un enfant de trois mois.
-                    </p>
-                    <p>
-                      Les articles, fournis par une étudiante à la maîtrise en sciences sociales, devaient être vulgarisés et traduits en représentations visuelles afin de rendre l’information accessible au public cible dans un contexte réel de diffusion. L’affiche était également destinée à accompagner la présentation de son mémoire lors de conférences.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Colonne 2 : Démarche -->
-                <div class="border-t-2 border-brand-pink/45 pt-5">
-                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
-                    Démarche
-                  </h4>
-                  <div class="space-y-4 text-neutral-700 leading-relaxed">
-                    <p>
-                      Nous avons d’abord lu, analysé et schématisé les articles de recherche afin d’en dégager les informations essentielles, les concepts clés et les liens entre ceux-ci. Cette étape nous a permis d’explorer différentes pistes de visualisation pour traduire les profils de coparentalité en représentations visuelles concrètes.
-                    </p>
-                    <p>
-                      À partir du concept retenu, nous avons développé une première version de l’affiche en noir et blanc, en travaillant particulièrement la hiérarchie de l’information, la structure et le parcours visuel. Plusieurs essais ont été réalisés afin d’évaluer la lisibilité des représentations et de valider l’exactitude des informations auprès de l’étudiante-chercheuse.
-                    </p>
-                    <p>
-                      Dans une deuxième phase, nous avons retravaillé certains éléments de l’affiche et intégré la couleur afin d’affiner la composition et de renforcer la compréhension de l’information. Le projet a fait l’objet de deux présentations devant jury, puis a été présenté lors d’une soirée cocktail organisée avec le Centre de recherche Jeunes, familles et réponses sociales (JEFAR).
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Colonne 3 : Ma contribution -->
-                <div class="border-t-2 border-brand-pink/45 pt-5">
-                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
-                    Ma contribution
-                  </h4>
-                  <div class="space-y-4 text-neutral-700 leading-relaxed">
-                    <p>
-                      J’ai participé à l’ensemble du processus, de l’analyse et de la schématisation des articles de recherche à l’élaboration des concepts visuels, la structuration et la hiérarchisation de l’information, la réalisation graphique de l’affiche, les tests de lisibilité et la validation du contenu, jusqu’à la présentation du projet devant jury.
-                    </p>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Rangée inférieure : 03.3, 03.4 et 03.5 côte à côte à même hauteur -->
-        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[80fr_80fr_132fr] gap-6 sm:gap-8 items-stretch">
+        <!-- 2. Rangée inférieure : 03.3, 03.4 et 03.5 côte à côte à même hauteur -->
+        <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[80fr_80fr_132fr] gap-6 sm:gap-8 items-stretch">
           <figure onclick="openLightbox('03.3 · Zoom sur les pictogrammes', 'Zoom sur les pictogrammes', '', 'images/Zoom sur les pictogrammes.png')"
                   class="flex flex-col group cursor-zoom-in">
             <div class="aspect-[4/5] rounded-2xl bg-white transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
@@ -724,6 +656,76 @@
               03.5 · Mise en contexte
             </figcaption>
           </figure>
+        </div>
+
+        <!-- 3. Accordéon éditorial "En savoir plus" sous l’ensemble des visuels -->
+        <div data-accordion class="mt-12 w-full rounded-2xl bg-brand-blush/40 transition-colors duration-300 overflow-hidden">
+          <button type="button"
+                  onclick="toggleAccordion(this)"
+                  aria-expanded="false"
+                  aria-controls="accordion-panel-03"
+                  class="w-full px-6 sm:px-8 py-4 sm:py-5 flex items-center justify-center gap-2 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-pink/50">
+            <span class="accordion-title text-sm sm:text-base font-semibold tracking-tight text-black group-hover:text-brand-pink transition-colors duration-300">
+              En savoir plus
+            </span>
+            <svg class="accordion-arrow w-4 h-4 text-black group-hover:text-brand-pink transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+
+          <div id="accordion-panel-03" class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="mx-6 sm:mx-8 border-t border-brand-pink/20"></div>
+              <div class="px-6 sm:px-8 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 font-light">
+                
+                <!-- Colonne 1 : Description du projet -->
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
+                    Description du projet
+                  </h4>
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
+                    <p>
+                      Ce projet, réalisé en collaboration avec Maëli Morneau, consistait à créer une affiche grand format à partir d’articles de recherche portant sur les profils de coparentalité dans la population québécoise de parents d’un enfant de trois mois.
+                    </p>
+                    <p>
+                      Les articles, fournis par une étudiante à la maîtrise en sciences sociales, devaient être vulgarisés et traduits en représentations visuelles afin de rendre l’information accessible au public cible dans un contexte réel de diffusion. L’affiche était également destinée à accompagner la présentation de son mémoire lors de conférences.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Colonne 2 : Démarche -->
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
+                    Démarche
+                  </h4>
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
+                    <p>
+                      Nous avons d’abord lu, analysé et schématisé les articles de recherche afin d’en dégager les informations essentielles, les concepts clés et les liens entre ceux-ci. Cette étape nous a permis d’explorer différentes pistes de visualisation pour traduire les profils de coparentalité en représentations visuelles concrètes.
+                    </p>
+                    <p>
+                      À partir du concept retenu, nous avons développé une première version de l’affiche en noir et blanc, en travaillant particulièrement la hiérarchie de l’information, la structure et le parcours visuel. Plusieurs essais ont été réalisés afin d’évaluer la lisibilité des représentations et de valider l’exactitude des informations auprès de l’étudiante-chercheuse.
+                    </p>
+                    <p>
+                      Dans une deuxième phase, nous avons retravaillé certains éléments de l’affiche et intégré la couleur afin d’affiner la composition et de renforcer la compréhension de l’information. Le projet a fait l’objet de deux présentations devant jury, puis a été présenté lors d’une soirée cocktail organisée avec le Centre de recherche Jeunes, familles et réponses sociales (JEFAR).
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Colonne 3 : Ma contribution -->
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
+                    Ma contribution
+                  </h4>
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
+                    <p>
+                      J’ai participé à l’ensemble du processus, de l’analyse et de la schématisation des articles de recherche à l’élaboration des concepts visuels, la structuration et la hiérarchisation de l’information, la réalisation graphique de l’affiche, les tests de lisibilité et la validation du contenu, jusqu’à la présentation du projet devant jury.
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -805,76 +807,8 @@
           </figure>
         </div>
 
-        <!-- 2. Notes de pochette éditoriales : bouton global "En savoir plus" pour les 3 sous-sections -->
-        <div data-accordion class="mt-10">
-          <div class="flex justify-center">
-            <button type="button"
-                    onclick="toggleAccordion(this)"
-                    aria-expanded="false"
-                    class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-black text-white hover:bg-brand-pink hover:text-white text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-sm group focus:outline-none">
-              <span class="accordion-label">En savoir plus</span>
-              <svg class="accordion-arrow w-4 h-4 text-white transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </button>
-          </div>
-
-          <div class="accordion-panel">
-            <div class="accordion-inner">
-              <div class="pt-8 grid grid-cols-1 lg:grid-cols-3 gap-8 font-light">
-                
-                <!-- Colonne 1 : Description du projet -->
-                <div class="border-t-2 border-brand-pink/45 pt-5">
-                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
-                    Description du projet
-                  </h4>
-                  <div class="space-y-4 text-neutral-700 leading-relaxed">
-                    <p>
-                      Réalisé en collaboration avec Maëli Morneau, ce projet prenait la forme d’un livre conceptuel portant sur différents phénomènes climatiques.
-                    </p>
-                    <p>
-                      Nous avons développé un concept autour du disque vinyle 33&nbsp;tours, dont la forme circulaire évoque les cycles climatiques. Nous avons également créé une expérience de lecture immersive en accompagnant le livre d’une piste sonore composée de sons de la nature.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Colonne 2 : Démarche -->
-                <div class="border-t-2 border-brand-pink/45 pt-5">
-                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
-                    Démarche
-                  </h4>
-                  <div class="space-y-4 text-neutral-700 leading-relaxed">
-                    <p>
-                      Nous avons exploré différentes façons de représenter visuellement les phénomènes climatiques à travers des compositions typographiques, en jouant avec la disposition des éléments, les formes et les contrastes.
-                    </p>
-                    <p>
-                      Après plusieurs essais en couleur, nous avons opté pour une approche en noir et blanc, qui mettait davantage en valeur les compositions et rappelait l’esthétique rétro du vinyle. Nous avons également établi un système typographique et une grille modulaire afin de structurer l’information et d’assurer une cohérence visuelle entre les différents chapitres.
-                    </p>
-                    <p>
-                      Le concept circulaire a été repris tout au long du livre, jusque dans la conception de la pochette et de l’étiquette centrale du vinyle.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Colonne 3 : Ma contribution -->
-                <div class="border-t-2 border-brand-pink/45 pt-5">
-                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
-                    Ma contribution
-                  </h4>
-                  <div class="space-y-4 text-neutral-700 leading-relaxed">
-                    <p>
-                      J’ai contribué au développement du concept, aux recherches typographiques et à la mise en page du livre sous InDesign. J’ai également participé à la conception graphique de la pochette et de l’étiquette centrale du vinyle.
-                    </p>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Suite des visuels éditoriaux (04.3 à 04.6) -->
-        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <!-- 2. Suite des visuels éditoriaux (04.3 à 04.6) -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           <figure onclick="openLightbox('04.3 · Double-page', 'Double-page', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Double-page+2')"
                   class="flex flex-col group cursor-zoom-in">
             <div class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
@@ -948,6 +882,76 @@
           </figure>
         </div>
 
+        <!-- 3. Accordéon éditorial "En savoir plus" sous l’ensemble des visuels -->
+        <div data-accordion class="mt-12 w-full rounded-2xl bg-brand-blush/40 transition-colors duration-300 overflow-hidden">
+          <button type="button"
+                  onclick="toggleAccordion(this)"
+                  aria-expanded="false"
+                  aria-controls="accordion-panel-04"
+                  class="w-full px-6 sm:px-8 py-4 sm:py-5 flex items-center justify-center gap-2 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-pink/50">
+            <span class="accordion-title text-sm sm:text-base font-semibold tracking-tight text-black group-hover:text-brand-pink transition-colors duration-300">
+              En savoir plus
+            </span>
+            <svg class="accordion-arrow w-4 h-4 text-black group-hover:text-brand-pink transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+
+          <div id="accordion-panel-04" class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="mx-6 sm:mx-8 border-t border-brand-pink/20"></div>
+              <div class="px-6 sm:px-8 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 font-light">
+                
+                <!-- Colonne 1 : Description du projet -->
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
+                    Description du projet
+                  </h4>
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
+                    <p>
+                      Réalisé en collaboration avec Maëli Morneau, ce projet prenait la forme d’un livre conceptuel portant sur différents phénomènes climatiques.
+                    </p>
+                    <p>
+                      Nous avons développé un concept autour du disque vinyle 33&nbsp;tours, dont la forme circulaire évoque les cycles climatiques. Nous avons également créé une expérience de lecture immersive en accompagnant le livre d’une piste sonore composée de sons de la nature.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Colonne 2 : Démarche -->
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
+                    Démarche
+                  </h4>
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
+                    <p>
+                      Nous avons exploré différentes façons de représenter visuellement les phénomènes climatiques à travers des compositions typographiques, en jouant avec la disposition des éléments, les formes et les contrastes.
+                    </p>
+                    <p>
+                      Après plusieurs essais en couleur, nous avons opté pour une approche en noir et blanc, qui mettait davantage en valeur les compositions et rappelait l’esthétique rétro du vinyle. Nous avons également établi un système typographique et une grille modulaire afin de structurer l’information et d’assurer une cohérence visuelle entre les différents chapitres.
+                    </p>
+                    <p>
+                      Le concept circulaire a été repris tout au long du livre, jusque dans la conception de la pochette et de l’étiquette centrale du vinyle.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Colonne 3 : Ma contribution -->
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
+                    Ma contribution
+                  </h4>
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
+                    <p>
+                      J’ai contribué au développement du concept, aux recherches typographiques et à la mise en page du livre sous InDesign. J’ai également participé à la conception graphique de la pochette et de l’étiquette centrale du vinyle.
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -985,9 +989,9 @@
             <div class="px-5 py-4 sm:px-6 sm:py-4 rounded-2xl bg-brand-blush/40 transition-all duration-300 group">
               <span class="text-xs font-bold text-brand-pink uppercase tracking-wider block mb-0.5">LinkedIn</span>
               <div class="flex flex-wrap items-center justify-between gap-3 mt-1">
-                <a href="https://www.linkedin.com/in/mimi-baret-481133327" target="_blank" rel="noopener noreferrer" 
+                <a href="https://www.linkedin.com/in/mimibaret/" target="_blank" rel="noopener noreferrer" 
                    class="text-base sm:text-lg font-bold text-black group-hover:text-brand-pink transition-colors break-all flex items-center gap-2">
-                  <span>linkedin.com/in/mimi-baret-481133327</span>
+                  <span>linkedin.com/in/mimi-baret</span>
                   <svg class="w-4 h-4 shrink-0 inline-block text-brand-pink group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </a>
               </div>
@@ -1092,15 +1096,20 @@
       if (!container) return;
       const panel = container.querySelector('.accordion-panel');
       const arrow = button.querySelector('.accordion-arrow');
-      const label = button.querySelector('.accordion-label');
+      const title = button.querySelector('.accordion-title');
       if (!panel) return;
 
       const isOpen = panel.classList.toggle('is-open');
       button.setAttribute('aria-expanded', String(isOpen));
-      button.classList.toggle('bg-black', !isOpen);
-      button.classList.toggle('bg-brand-pink', isOpen);
-      if (arrow) arrow.classList.toggle('rotate-180', isOpen);
-      if (label) label.textContent = isOpen ? 'Réduire' : 'En savoir plus';
+      if (title) {
+        title.classList.toggle('text-black', !isOpen);
+        title.classList.toggle('text-brand-pink', isOpen);
+      }
+      if (arrow) {
+        arrow.classList.toggle('rotate-180', isOpen);
+        arrow.classList.toggle('text-black', !isOpen);
+        arrow.classList.toggle('text-brand-pink', isOpen);
+      }
     }
 
     // Menu mobile toggle
