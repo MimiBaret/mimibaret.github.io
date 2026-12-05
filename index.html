@@ -394,137 +394,190 @@
           </div>
         </div>
 
-        <!-- Grille à 2 colonnes identiques (50% / 50%) : Texte éditorial à gauche et 2 visuels compacts empilés à droite -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          
-          <!-- Colonne gauche (50%) : Description du projet, Démarche, Ma contribution -->
-          <div class="border-l-2 border-brand-pink/45 pl-6 sm:pl-8 space-y-8 font-light">
-            
-            <!-- Description du projet -->
-            <div>
-              <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
-                Description du projet
-              </h4>
-              <div class="space-y-4 text-neutral-700 leading-relaxed max-w-prose">
-                <p>
-                  Réalisé en équipe de quatre personnes, ce projet consistait à proposer une refonte du site Web de l’organisme Jeunes musiciens du monde afin de mieux répondre aux besoins de ses différents utilisateurs.
-                </p>
-                <p>
-                  À partir de recherches sur l’organisme et de l’analyse de l’expérience utilisateur du site existant, nous avons repensé l’organisation de l’information, la navigation et les parcours utilisateurs. Le projet a abouti à une proposition de refonte comprenant une nouvelle architecture de l’information et des maquettes d’interface.
-                </p>
-              </div>
-            </div>
+        <!-- Carrousel d'images (Section 02) -->
+        <div id="interfaceCarousel" data-carousel class="max-w-5xl mx-auto" role="region" aria-roledescription="carousel" aria-label="Visuels du projet en design d’interface">
+          <div class="flex items-center gap-3 sm:gap-6">
+            <!-- Flèche précédente -->
+            <button type="button"
+                    id="interfaceCarouselPrev"
+                    onclick="moveCarousel('interfaceCarousel', -1)"
+                    aria-label="Image précédente"
+                    class="shrink-0 p-2 text-black hover:text-brand-pink transition-colors duration-300 flex items-center justify-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
 
-            <!-- Démarche -->
-            <div>
-              <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
-                Démarche
-              </h4>
-              <div class="space-y-4 text-neutral-700 leading-relaxed max-w-prose">
-                <p>
-                  Nous avons d’abord réalisé une recherche préliminaire sur l’organisme et ses publics, comprenant une analyse comparative, des visites sur le terrain, des entrevues et un sondage en ligne. Ces recherches ont permis de dégager deux principaux archétypes d’utilisateurs.
-                </p>
-                <p>
-                  Nous avons ensuite évalué le site existant à l’aide de trois méthodes&#8239;: une évaluation experte, une évaluation heuristique selon les critères de Nielsen et une analyse de tâches à voix haute auprès de participants. Les résultats ont permis de relever les principaux irritants et de dégager des pistes d’amélioration.
-                </p>
-                <p>
-                  À partir de ces constats, nous avons repensé l’architecture de l’information, développé des maquettes filaires et réalisé des tests utilisateurs. Nous avons finalement conçu des maquettes fonctionnelles et une nouvelle direction artistique intégrant des considérations d’accessibilité, notamment dans le choix des typographies et des couleurs. Notre proposition a été présentée devant un jury.
-                </p>
-              </div>
-            </div>
-
-            <!-- Ma contribution -->
-            <div>
-              <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
-                Ma contribution
-              </h4>
-              <div class="space-y-4 text-neutral-700 leading-relaxed max-w-prose">
-                <p>
-                  J’ai participé à l’ensemble des phases du projet, de la recherche préliminaire à la conception des interfaces et à la direction artistique. J’ai notamment contribué à la recherche utilisateur, à l’élaboration des archétypes, à l’analyse de l’expérience existante, à la refonte de l’architecture de l’information, ainsi qu’à la conception des maquettes et à la préparation et à la réalisation des tests utilisateurs. J’ai également participé à la présentation du projet devant jury.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Colonne droite (50% — bord gauche strictement aligné avec 02.4 ci-dessous) : 2 visuels allongés avec espacement uniforme (gap-8) -->
-          <div class="flex flex-col gap-8">
-            <figure onclick="openLightbox('02.1 · Maquette d’interface', 'Maquette d’interface', '', 'https://placehold.co/1600x1000/fbf2f4/f05a91?text=Maquette+d%E2%80%99interface+1')"
-                    class="flex flex-col group cursor-zoom-in">
-              <div class="placeholder-pattern aspect-[16/10] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-                <div class="flex items-center justify-end z-10">
-                  <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+            <!-- Scène du carrousel (une image à la fois) -->
+            <div class="flex-1 min-w-0">
+              <figure data-carousel-slide
+                      class="flex flex-col group">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <video controls
+                         playsinline
+                         preload="metadata"
+                         aria-label="Vidéo présentée durant les portes ouvertes de l’Université Laval"
+                         title="Vidéo présentée durant les portes ouvertes de l’Université Laval"
+                         class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block bg-black">
+                    <source src="assets/Vidéo_Maquettes_Interface.mp4" type="video/mp4">
+                  </video>
+                  <button type="button"
+                          onclick="openLightbox('Vidéo présentée durant les portes ouvertes de l’Université Laval', 'Vidéo présentée durant les portes ouvertes de l’Université Laval', 'Réalisée par Maëli Morneau', 'assets/Vidéo_Maquettes_Interface.mp4')"
+                          aria-label="Agrandir la vidéo"
+                          title="Agrandir la vidéo"
+                          class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-brand-pink shadow-md cursor-pointer focus:outline-none focus:opacity-100">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                  </span>
+                  </button>
                 </div>
-                <div class="text-center py-4 z-10">
-                  <h5 class="text-xs font-bold text-black tracking-wide">Maquette d’interface</h5>
-                </div>
-                <div aria-hidden="true"></div>
-              </div>
-              <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-                02.1 · Maquette d’interface
-              </figcaption>
-            </figure>
+              </figure>
 
-            <figure onclick="openLightbox('02.2 · Maquette d’interface', 'Maquette d’interface', '', 'https://placehold.co/1600x1000/fbf2f4/f05a91?text=Maquette+d%E2%80%99interface+2')"
-                    class="flex flex-col group cursor-zoom-in">
-              <div class="placeholder-pattern aspect-[16/10] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-                <div class="flex items-center justify-end z-10">
-                  <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                  </span>
+              <figure data-carousel-slide
+                      onclick="openLightbox('Maquette d’interface', 'Maquette d’interface', '', 'https://placehold.co/1600x1000/fbf2f4/f05a91?text=Maquette+d%E2%80%99interface+1')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="placeholder-pattern h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <div class="flex items-center justify-end z-10">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                  <div class="text-center py-4 z-10">
+                    <h5 class="text-xs font-bold text-black tracking-wide">Maquette d’interface</h5>
+                  </div>
+                  <div aria-hidden="true"></div>
                 </div>
-                <div class="text-center py-4 z-10">
-                  <h5 class="text-xs font-bold text-black tracking-wide">Maquette d’interface</h5>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Maquette d’interface', 'Maquette d’interface', '', 'https://placehold.co/1600x1000/fbf2f4/f05a91?text=Maquette+d%E2%80%99interface+2')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="placeholder-pattern h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <div class="flex items-center justify-end z-10">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                  <div class="text-center py-4 z-10">
+                    <h5 class="text-xs font-bold text-black tracking-wide">Maquette d’interface</h5>
+                  </div>
+                  <div aria-hidden="true"></div>
                 </div>
-                <div aria-hidden="true"></div>
-              </div>
-              <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-                02.2 · Maquette d’interface
-              </figcaption>
-            </figure>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Mock-up Web', 'Mock-up Web', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Mock-up+Web')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="placeholder-pattern h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <div class="flex items-center justify-end z-10">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                  <div class="text-center py-4 z-10">
+                    <h5 class="text-xs font-bold text-black tracking-wide">Mock-up Web</h5>
+                  </div>
+                  <div aria-hidden="true"></div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Mock-up mobile', 'Mock-up mobile', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Mock-up+mobile')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="placeholder-pattern h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <div class="flex items-center justify-end z-10">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                  <div class="text-center py-4 z-10">
+                    <h5 class="text-xs font-bold text-black tracking-wide">Mock-up mobile</h5>
+                  </div>
+                  <div aria-hidden="true"></div>
+                </div>
+              </figure>
+            </div>
+
+            <!-- Flèche suivante -->
+            <button type="button"
+                    id="interfaceCarouselNext"
+                    onclick="moveCarousel('interfaceCarousel', 1)"
+                    aria-label="Image suivante"
+                    class="shrink-0 p-2 text-black hover:text-brand-pink transition-colors duration-300 flex items-center justify-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
           </div>
-
         </div>
 
-        <!-- Rangée inférieure utilisant exactement la même grille à 2 colonnes (grid-cols-1 lg:grid-cols-2 gap-8) -->
-        <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <figure onclick="openLightbox('02.3 · Mock-up Web', 'Mock-up Web', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Mock-up+Web')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <div class="flex items-center justify-end z-10">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Mock-up Web</h5>
-              </div>
-              <div aria-hidden="true"></div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              02.3 · Mock-up Web
-            </figcaption>
-          </figure>
+        <!-- Accordéon éditorial "En savoir plus" sous l’ensemble des visuels -->
+        <div data-accordion class="mt-12 w-full">
+          <div class="flex justify-center">
+            <button type="button"
+                    onclick="toggleAccordion(this)"
+                    aria-expanded="false"
+                    aria-controls="accordion-panel-02"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-brand-blush/40 hover:bg-brand-blush/70 group cursor-pointer transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <span class="accordion-title text-sm sm:text-base font-semibold tracking-tight text-black group-hover:text-brand-pink transition-colors duration-300">
+                En savoir plus
+              </span>
+              <svg class="accordion-arrow w-4 h-4 text-black group-hover:text-brand-pink transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+          </div>
 
-          <figure onclick="openLightbox('02.4 · Mock-up mobile', 'Mock-up mobile', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Mock-up+mobile')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <div class="flex items-center justify-end z-10">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
+          <div id="accordion-panel-02" class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="mt-6 rounded-2xl bg-brand-blush/40 px-6 sm:px-8 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 font-light">
+                
+                <!-- Colonne 1 : Description du projet -->
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
+                    Description du projet
+                  </h4>
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
+                    <p>
+                      Réalisé en équipe de quatre personnes, ce projet consistait à proposer une refonte du site Web de l’organisme Jeunes musiciens du monde afin de mieux répondre aux besoins de ses différents utilisateurs.
+                    </p>
+                    <p>
+                      À partir de recherches sur l’organisme et de l’analyse de l’expérience utilisateur du site existant, nous avons repensé l’organisation de l’information, la navigation et les parcours utilisateurs. Le projet a abouti à une proposition de refonte comprenant une nouvelle architecture de l’information et des maquettes d’interface.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Colonne 2 : Démarche -->
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
+                    Démarche
+                  </h4>
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
+                    <p>
+                      Nous avons d’abord réalisé une recherche préliminaire sur l’organisme et ses publics, comprenant une analyse comparative, des visites sur le terrain, des entrevues et un sondage en ligne. Ces recherches ont permis de dégager deux principaux archétypes d’utilisateurs.
+                    </p>
+                    <p>
+                      Nous avons ensuite évalué le site existant à l’aide de trois méthodes&#8239;: une évaluation experte, une évaluation heuristique selon les critères de Nielsen et une analyse de tâches à voix haute auprès de participants. Les résultats ont permis de relever les principaux irritants et de dégager des pistes d’amélioration.
+                    </p>
+                    <p>
+                      À partir de ces constats, nous avons repensé l’architecture de l’information, développé des maquettes filaires et réalisé des tests utilisateurs. Nous avons finalement conçu des maquettes fonctionnelles et une nouvelle direction artistique intégrant des considérations d’accessibilité, notamment dans le choix des typographies et des couleurs. Notre proposition a été présentée devant un jury.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Colonne 3 : Ma contribution -->
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-brand-pink mb-3">
+                    Ma contribution
+                  </h4>
+                  <div class="space-y-4 text-neutral-700 leading-relaxed">
+                    <p>
+                      J’ai participé à l’ensemble des phases du projet, de la recherche préliminaire à la conception des interfaces et à la direction artistique. J’ai notamment contribué à la recherche utilisateur, à l’élaboration des archétypes, à l’analyse de l’expérience existante, à la refonte de l’architecture de l’information, ainsi qu’à la conception des maquettes et à la préparation et à la réalisation des tests utilisateurs. J’ai également participé à la présentation du projet devant jury.
+                    </p>
+                  </div>
+                </div>
+
               </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Mock-up mobile</h5>
-              </div>
-              <div aria-hidden="true"></div>
             </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              02.4 · Mock-up mobile
-            </figcaption>
-          </figure>
+          </div>
         </div>
 
       </div>
@@ -567,116 +620,147 @@
           </div>
         </div>
 
-        <!-- 1. Rangée supérieure : 03.1 Version finale à gauche + 03.2 Phase 1 à droite -->
-        <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-          <figure onclick="openLightbox('03.1 · Version finale', 'Version finale', 'Affiche grand format — Profils de coparentalité (JEFAR)', 'images/Final_JEFAR_Expo_Impression_GroupeMHC_Equipe2.jpg')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="aspect-[5994/7606] rounded-2xl bg-white transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <img src="images/Final_JEFAR_Expo_Web.jpg"
-                   alt="03.1 · Version finale — Affiche grand format sur les profils de coparentalité"
-                   class="absolute inset-0 w-full h-full object-cover block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
-              <div class="absolute top-4 right-4 z-10 pointer-events-none">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              03.1 · Version finale
-            </figcaption>
-          </figure>
+        <!-- Carrousel d'images (03.1 à 03.5) -->
+        <div id="visCarousel" data-carousel class="max-w-5xl mx-auto" role="region" aria-roledescription="carousel" aria-label="Visuels du projet en visualisation d’information">
+          <div class="flex items-center gap-3 sm:gap-6">
+            <!-- Flèche précédente -->
+            <button type="button"
+                    id="visCarouselPrev"
+                    onclick="moveCarousel('visCarousel', -1)"
+                    aria-label="Image précédente"
+                    class="shrink-0 p-2 text-black hover:text-brand-pink transition-colors duration-300 flex items-center justify-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
 
-          <figure onclick="openLightbox('03.2 · Phase 1', 'Phase 1', '', 'images/Affiche_Phase 1.png')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="aspect-[5994/7606] rounded-2xl bg-white transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <img src="images/Affiche_Phase 1.png"
-                   alt="03.2 · Phase 1"
-                   class="absolute inset-0 w-full h-full object-cover block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
-              <div class="absolute top-4 right-4 z-10 pointer-events-none">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              03.2 · Phase 1
-            </figcaption>
-          </figure>
-        </div>
+            <!-- Scène du carrousel (une image à la fois) -->
+            <div class="flex-1 min-w-0">
+              <figure data-carousel-slide
+                      onclick="openLightbox('Affiche version finale', 'Affiche version finale', '', 'images/Final_JEFAR_Expo_Impression_GroupeMHC_Equipe2.jpg')"
+                      class="flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Final_JEFAR_Expo_Web.jpg"
+                       alt="Affiche version finale — Affiche grand format sur les profils de coparentalité"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
 
-        <!-- 2. Rangée inférieure : 03.3, 03.4 et 03.5 côte à côte à même hauteur -->
-        <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[80fr_80fr_132fr] gap-6 sm:gap-8 items-stretch">
-          <figure onclick="openLightbox('03.3 · Zoom sur les pictogrammes', 'Zoom sur les pictogrammes', '', 'images/Zoom sur les pictogrammes.png')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="aspect-[4/5] rounded-2xl bg-white transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <img src="images/Zoom sur les pictogrammes.png"
-                   alt="03.3 · Zoom sur les pictogrammes"
-                   class="absolute inset-0 w-full h-full object-cover block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
-              <div class="absolute top-4 right-4 z-10 pointer-events-none">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              03.3 · Zoom sur les pictogrammes
-            </figcaption>
-          </figure>
+              <figure data-carousel-slide
+                      onclick="openLightbox('Affiche présentée lors de la phase 1', 'Affiche présentée lors de la phase 1', '', 'images/Affiche_Phase 1.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Affiche_Phase 1.png"
+                       alt="Affiche présentée lors de la phase 1"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
 
-          <figure onclick="openLightbox('03.4 · Zoom sur le graphique', 'Zoom sur le graphique', '', 'images/Zoom sur le graphique.png')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="aspect-[4/5] rounded-2xl bg-white transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <img src="images/Zoom sur le graphique.png"
-                   alt="03.4 · Zoom sur le graphique"
-                   class="absolute inset-0 w-full h-full object-cover block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
-              <div class="absolute top-4 right-4 z-10 pointer-events-none">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              03.4 · Zoom sur le graphique
-            </figcaption>
-          </figure>
+              <figure data-carousel-slide
+                      onclick="openLightbox('Zoom sur le système de pictogrammes', 'Zoom sur le système de pictogrammes', '', 'images/Zoom sur les pictogrammes.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Zoom sur les pictogrammes.png"
+                       alt="Zoom sur le système de pictogrammes"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
 
-          <figure onclick="openLightbox('03.5 · Mise en contexte', 'Mise en contexte', '', 'images/MockupPhase2.png')"
-                  class="sm:col-span-2 lg:col-span-1 flex flex-col group cursor-zoom-in">
-            <div class="aspect-[6146/4672] rounded-2xl bg-white transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <img src="images/MockupPhase2.png"
-                   alt="03.5 · Mise en contexte"
-                   class="absolute inset-0 w-full h-full object-cover block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
-              <div class="absolute top-4 right-4 z-10 pointer-events-none">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
+              <figure data-carousel-slide
+                      onclick="openLightbox('Zoom sur le graphique d’information', 'Zoom sur le graphique d’information', '', 'images/Zoom sur le graphique.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Zoom sur le graphique.png"
+                       alt="Zoom sur le graphique d’information"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Affiche mise en contexte', 'Affiche mise en contexte', '', 'images/MockupPhase2.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/MockupPhase2.png"
+                       alt="Affiche mise en contexte"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Support d’accompagnement pour la présentation devant le jury', 'Support d’accompagnement pour la présentation devant le jury', '', 'images/Exploration visuelle.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Exploration visuelle.png"
+                       alt="Support d’accompagnement pour la présentation devant le jury"
+                       loading="lazy"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
             </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              03.5 · Mise en contexte
-            </figcaption>
-          </figure>
+
+            <!-- Flèche suivante -->
+            <button type="button"
+                    id="visCarouselNext"
+                    onclick="moveCarousel('visCarousel', 1)"
+                    aria-label="Image suivante"
+                    class="shrink-0 p-2 text-black hover:text-brand-pink transition-colors duration-300 flex items-center justify-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <!-- 3. Accordéon éditorial "En savoir plus" sous l’ensemble des visuels -->
-        <div data-accordion class="mt-12 w-full rounded-2xl bg-brand-blush/40 transition-colors duration-300 overflow-hidden">
-          <button type="button"
-                  onclick="toggleAccordion(this)"
-                  aria-expanded="false"
-                  aria-controls="accordion-panel-03"
-                  class="w-full px-6 sm:px-8 py-4 sm:py-5 flex items-center justify-center gap-2 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-pink/50">
-            <span class="accordion-title text-sm sm:text-base font-semibold tracking-tight text-black group-hover:text-brand-pink transition-colors duration-300">
-              En savoir plus
-            </span>
-            <svg class="accordion-arrow w-4 h-4 text-black group-hover:text-brand-pink transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
+        <div data-accordion class="mt-12 w-full">
+          <div class="flex justify-center">
+            <button type="button"
+                    onclick="toggleAccordion(this)"
+                    aria-expanded="false"
+                    aria-controls="accordion-panel-03"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-brand-blush/40 hover:bg-brand-blush/70 group cursor-pointer transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <span class="accordion-title text-sm sm:text-base font-semibold tracking-tight text-black group-hover:text-brand-pink transition-colors duration-300">
+                En savoir plus
+              </span>
+              <svg class="accordion-arrow w-4 h-4 text-black group-hover:text-brand-pink transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+          </div>
 
           <div id="accordion-panel-03" class="accordion-panel">
             <div class="accordion-inner">
-              <div class="mx-6 sm:mx-8 border-t border-brand-pink/20"></div>
-              <div class="px-6 sm:px-8 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 font-light">
+              <div class="mt-6 rounded-2xl bg-brand-blush/40 px-6 sm:px-8 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 font-light">
                 
                 <!-- Colonne 1 : Description du projet -->
                 <div>
@@ -768,139 +852,193 @@
           </div>
         </div>
 
-        <!-- 1. Ouverture éditoriale asymétrique : Pochette carrée (5 col.) & Double-page panoramique (7 col.) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <figure onclick="openLightbox('04.1 · Couverture avant et vinyle', 'Couverture avant et vinyle', '', 'https://placehold.co/1600x1600/fbf2f4/f05a91?text=Couverture+avant+et+vinyle')"
-                  class="lg:col-span-5 flex flex-col group cursor-zoom-in">
-            <div class="placeholder-pattern aspect-square rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <div class="flex items-center justify-end z-10">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Couverture avant et vinyle</h5>
-              </div>
-              <div aria-hidden="true"></div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              04.1 · Couverture avant et vinyle
-            </figcaption>
-          </figure>
+        <!-- Carrousel d'images (Section 04) -->
+        <div id="editionCarousel" data-carousel class="max-w-5xl mx-auto" role="region" aria-roledescription="carousel" aria-label="Visuels du projet en design d’édition">
+          <div class="flex items-center gap-3 sm:gap-6">
+            <!-- Flèche précédente -->
+            <button type="button"
+                    id="editionCarouselPrev"
+                    onclick="moveCarousel('editionCarousel', -1)"
+                    aria-label="Image précédente"
+                    class="shrink-0 p-2 text-black hover:text-brand-pink transition-colors duration-300 flex items-center justify-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
 
-          <figure onclick="openLightbox('04.2 · Double-page', 'Double-page', '', 'https://placehold.co/1680x1200/fbf2f4/f05a91?text=Double-page+1')"
-                  class="lg:col-span-7 flex flex-col group cursor-zoom-in">
-            <div class="placeholder-pattern aspect-[7/5] lg:aspect-auto lg:flex-1 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <div class="flex items-center justify-end z-10">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Double-page</h5>
-              </div>
-              <div aria-hidden="true"></div>
+            <!-- Scène du carrousel (une image à la fois) -->
+            <div class="flex-1 min-w-0">
+              <figure data-carousel-slide
+                      onclick="openLightbox('Double-page sur la vapeur d’eau et l’humidité', 'Double-page sur la vapeur d’eau et l’humidité', '', 'images/Livre_Double-page_Photos_05.png')"
+                      class="flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Livre_Double-page_Photos_05.png"
+                       alt="Double-page sur la vapeur d’eau et l’humidité"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Couverture, pochette et vinyle', 'Couverture, pochette et vinyle', '', 'images/Livre_Couverture_Photos_01.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Livre_Couverture_Photos_01.png"
+                       alt="Couverture, pochette et vinyle"
+                       loading="lazy"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Couverture avant', 'Couverture avant', '', 'images/Livre_Couverture_Photos_02.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Livre_Couverture_Photos_02.png"
+                       alt="Couverture avant"
+                       loading="lazy"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Double-page sur les nuages et les particules', 'Double-page sur les nuages et les particules', '', 'images/Livre_Double-page_Photos_03.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Livre_Double-page_Photos_03.png"
+                       alt="Double-page sur les nuages et les particules"
+                       loading="lazy"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Double-page sur les cycles de température', 'Double-page sur les cycles de température', '', 'images/Livre_Double-page_Photos_04.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Livre_Double-page_Photos_04.png"
+                       alt="Double-page sur les cycles de température"
+                       loading="lazy"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Double-page sur les nuages et les tempêtes', 'Double-page sur les nuages et les tempêtes', '', 'images/Livre_Double-page_Photos_06.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Livre_Double-page_Photos_06.png"
+                       alt="Double-page sur les nuages et les tempêtes"
+                       loading="lazy"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Double-page sur les glaciers et les calottes glaciaires', 'Double-page sur les glaciers et les calottes glaciaires', '', 'images/Livre_Double-page_Photos_07.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Livre_Double-page_Photos_07.png"
+                       alt="Double-page sur les glaciers et les calottes glaciaires"
+                       loading="lazy"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+
+              <figure data-carousel-slide
+                      onclick="openLightbox('Couverture arrière et vinyle', 'Couverture arrière et vinyle', '', 'images/Livre_Couverture arrière_Photos_08.png')"
+                      class="hidden flex flex-col group cursor-zoom-in">
+                <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
+                  <img src="images/Livre_Couverture arrière_Photos_08.png"
+                       alt="Couverture arrière et vinyle"
+                       loading="lazy"
+                       class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block transform-gpu transition-transform duration-500 group-hover:scale-[1.015]">
+                  <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </figure>
             </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              04.2 · Double-page
-            </figcaption>
-          </figure>
+
+            <!-- Flèche suivante -->
+            <button type="button"
+                    id="editionCarouselNext"
+                    onclick="moveCarousel('editionCarousel', 1)"
+                    aria-label="Image suivante"
+                    class="shrink-0 p-2 text-black hover:text-brand-pink transition-colors duration-300 flex items-center justify-center cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <!-- 2. Suite des visuels éditoriaux (04.3 à 04.6) -->
-        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          <figure onclick="openLightbox('04.3 · Double-page', 'Double-page', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Double-page+2')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <div class="flex items-center justify-end z-10">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Double-page</h5>
-              </div>
-              <div aria-hidden="true"></div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              04.3 · Double-page
-            </figcaption>
-          </figure>
+        <!-- 3. Actions sous les visuels : Accordéon "En savoir plus" & Consultation du livre PDF -->
+        <div data-accordion class="mt-12 w-full">
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button type="button"
+                    onclick="toggleAccordion(this)"
+                    aria-expanded="false"
+                    aria-controls="accordion-panel-04"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-brand-blush/40 hover:bg-brand-blush/70 group cursor-pointer transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <span class="accordion-title text-sm sm:text-base font-semibold tracking-tight text-black group-hover:text-brand-pink transition-colors duration-300">
+                En savoir plus
+              </span>
+              <svg class="accordion-arrow w-4 h-4 text-black group-hover:text-brand-pink transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
 
-          <figure onclick="openLightbox('04.4 · Double-page', 'Double-page', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Double-page+3')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <div class="flex items-center justify-end z-10">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Double-page</h5>
-              </div>
-              <div aria-hidden="true"></div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              04.4 · Double-page
-            </figcaption>
-          </figure>
-
-          <figure onclick="openLightbox('04.5 · Double-page', 'Double-page', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Double-page+4')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <div class="flex items-center justify-end z-10">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Double-page</h5>
-              </div>
-              <div aria-hidden="true"></div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              04.5 · Double-page
-            </figcaption>
-          </figure>
-
-          <figure onclick="openLightbox('04.6 · Couverture arrière et vinyle', 'Couverture arrière et vinyle', '', 'https://placehold.co/1600x1200/fbf2f4/f05a91?text=Couverture+arri%C3%A8re+et+vinyle')"
-                  class="flex flex-col group cursor-zoom-in">
-            <div class="placeholder-pattern aspect-[4/3] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-              <div class="flex items-center justify-end z-10">
-                <span class="w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:bg-brand-pink shadow-md">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-                </span>
-              </div>
-              <div class="text-center py-4 z-10">
-                <h5 class="text-xs font-bold text-black tracking-wide">Couverture arrière et vinyle</h5>
-              </div>
-              <div aria-hidden="true"></div>
-            </div>
-            <figcaption class="mt-2.5 text-xs font-medium text-neutral-600 tracking-wide">
-              04.6 · Couverture arrière et vinyle
-            </figcaption>
-          </figure>
-        </div>
-
-        <!-- 3. Accordéon éditorial "En savoir plus" sous l’ensemble des visuels -->
-        <div data-accordion class="mt-12 w-full rounded-2xl bg-brand-blush/40 transition-colors duration-300 overflow-hidden">
-          <button type="button"
-                  onclick="toggleAccordion(this)"
-                  aria-expanded="false"
-                  aria-controls="accordion-panel-04"
-                  class="w-full px-6 sm:px-8 py-4 sm:py-5 flex items-center justify-center gap-2 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-pink/50">
-            <span class="accordion-title text-sm sm:text-base font-semibold tracking-tight text-black group-hover:text-brand-pink transition-colors duration-300">
-              En savoir plus
-            </span>
-            <svg class="accordion-arrow w-4 h-4 text-black group-hover:text-brand-pink transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
+            <a href="assets/PDF_Livre%20conceptuel_Complet.pdf"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-black text-white hover:bg-brand-pink text-sm sm:text-base font-semibold tracking-tight transition-all duration-300 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50">
+              <span>Consulter le livre (PDF)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+            </a>
+          </div>
 
           <div id="accordion-panel-04" class="accordion-panel">
             <div class="accordion-inner">
-              <div class="mx-6 sm:mx-8 border-t border-brand-pink/20"></div>
-              <div class="px-6 sm:px-8 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 font-light">
+              <div class="mt-6 rounded-2xl bg-brand-blush/40 px-6 sm:px-8 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 font-light">
                 
                 <!-- Colonne 1 : Description du projet -->
                 <div>
@@ -1018,7 +1156,7 @@
 
           <div id="contactMerciCol">
             <h3 class="font-sans font-black tracking-tighter text-7xl sm:text-8xl lg:text-9xl uppercase leading-none flex items-baseline text-black">
-              <span>MERCI</span><span class="inline-block w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-brand-pink ml-2 align-baseline"></span>
+              <span>MERCI</span>
             </h3>
           </div>
 
@@ -1051,10 +1189,12 @@
     <!-- Conteneur centré -->
     <div id="lightboxContent" class="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center justify-center" onclick="event.stopPropagation()">
       <div class="w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/10 flex flex-col">
-        <!-- Zone Image avec outil de zoom & déplacement -->
+        <!-- Zone Image / Vidéo avec outil de zoom & déplacement -->
         <div id="lightboxViewport" class="relative w-full bg-[#fbf2f4] h-[60vh] sm:h-[72vh] flex items-center justify-center overflow-hidden select-none touch-none cursor-zoom-in">
           <img id="lightboxImage" src="" alt="Visuel de projet agrandi" draggable="false"
                class="max-w-full max-h-full w-auto h-auto object-contain pointer-events-none will-change-transform">
+          <video id="lightboxVideo" controls playsinline
+                 class="hidden max-w-full max-h-full w-auto h-auto object-contain bg-black"></video>
 
           <!-- Barre d'outils de zoom -->
           <div id="lightboxZoomControls"
@@ -1081,7 +1221,7 @@
         </div>
         <!-- Barre de légende épurée -->
         <div class="px-6 py-4 bg-white border-t border-black/10 text-left">
-          <h4 id="lightboxTag" class="text-sm sm:text-base font-bold uppercase tracking-wider text-brand-pink">02.1 · Interface</h4>
+          <h4 id="lightboxTag" class="text-sm sm:text-base font-bold tracking-wide text-brand-pink">Interface</h4>
           <p id="lightboxDesc" class="text-xs text-black/60 mt-1 empty:hidden"></p>
         </div>
       </div>
@@ -1090,6 +1230,43 @@
 
   <!-- Scripts JavaScript -->
   <script>
+    // Carrousels d'images (Sections 03 et 04)
+    const carouselIndices = {};
+
+    function showCarouselSlide(carouselId, index) {
+      const carousel = document.getElementById(carouselId);
+      if (!carousel) return;
+      const slides = carousel.querySelectorAll('[data-carousel-slide]');
+      if (!slides.length) return;
+      const nextIndex = (index + slides.length) % slides.length;
+      carouselIndices[carouselId] = nextIndex;
+      slides.forEach((slide, i) => {
+        const isHidden = i !== nextIndex;
+        slide.classList.toggle('hidden', isHidden);
+        if (isHidden) {
+          slide.querySelectorAll('video').forEach((video) => video.pause());
+        }
+      });
+    }
+
+    function moveCarousel(carouselId, delta) {
+      const currentIndex = carouselIndices[carouselId] || 0;
+      showCarouselSlide(carouselId, currentIndex + delta);
+    }
+
+    // Navigation clavier (flèches) lorsque le focus est dans un carrousel
+    document.querySelectorAll('[data-carousel]').forEach((carouselEl) => {
+      carouselEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          moveCarousel(carouselEl.id, -1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          moveCarousel(carouselEl.id, 1);
+        }
+      });
+    });
+
     // Accordéons "En savoir plus" (Sections 03 et 04)
     function toggleAccordion(button) {
       const container = button.closest('[data-accordion]');
@@ -1133,6 +1310,8 @@
     const lightboxModal = document.getElementById('lightboxModal');
     const lightboxViewport = document.getElementById('lightboxViewport');
     const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxVideo = document.getElementById('lightboxVideo');
+    const lightboxZoomControls = document.getElementById('lightboxZoomControls');
     const lightboxTag = document.getElementById('lightboxTag');
     const lightboxTitle = document.getElementById('lightboxTitle');
     const lightboxDesc = document.getElementById('lightboxDesc');
@@ -1142,6 +1321,7 @@
 
     const ZOOM_MIN = 1;
     const ZOOM_MAX = 6;
+    let isLightboxVideo = false;
     let zoomScale = 1;
     let panX = 0;
     let panY = 0;
@@ -1222,14 +1402,14 @@
 
     if (lightboxViewport) {
       lightboxViewport.addEventListener('wheel', (e) => {
-        if (!lightboxModal || lightboxModal.classList.contains('hidden')) return;
+        if (isLightboxVideo || !lightboxModal || lightboxModal.classList.contains('hidden')) return;
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.2 : 1 / 1.2;
         setZoom(zoomScale * factor, e.clientX, e.clientY, false);
       }, { passive: false });
 
       lightboxViewport.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
+        if (isLightboxVideo || e.button !== 0) return;
         isPanning = true;
         hasMoved = false;
         startPointerX = e.clientX;
@@ -1276,17 +1456,38 @@
       lightboxViewport.addEventListener('pointercancel', endPan);
     }
 
-    function openLightbox(tag, title, desc, imageUrl) {
+    function openLightbox(tag, title, desc, mediaUrl) {
       if (!lightboxModal) return;
       lightboxTag.textContent = tag;
       if (lightboxTitle) lightboxTitle.textContent = title;
       lightboxDesc.textContent = desc;
-      lightboxImage.src = imageUrl;
+
+      isLightboxVideo = /\.(mp4|webm|ogg)$/i.test(mediaUrl);
+
+      if (isLightboxVideo && lightboxVideo) {
+        document.querySelectorAll('[data-carousel] video').forEach((video) => video.pause());
+        lightboxImage.classList.add('hidden');
+        lightboxImage.src = '';
+        if (lightboxZoomControls) lightboxZoomControls.classList.add('hidden');
+        lightboxViewport.classList.remove('cursor-zoom-in', 'cursor-grab', 'cursor-grabbing');
+        lightboxVideo.src = mediaUrl;
+        lightboxVideo.classList.remove('hidden');
+      } else {
+        if (lightboxVideo) {
+          lightboxVideo.pause();
+          lightboxVideo.removeAttribute('src');
+          lightboxVideo.load();
+          lightboxVideo.classList.add('hidden');
+        }
+        lightboxImage.classList.remove('hidden');
+        lightboxImage.src = mediaUrl;
+        if (lightboxZoomControls) lightboxZoomControls.classList.remove('hidden');
+      }
 
       zoomScale = 1;
       panX = 0;
       panY = 0;
-      updateZoomUI(false);
+      if (!isLightboxVideo) updateZoomUI(false);
 
       lightboxModal.classList.remove('hidden');
       lightboxModal.classList.add('flex');
@@ -1298,11 +1499,18 @@
 
     function closeLightbox() {
       if (!lightboxModal) return;
+      if (lightboxVideo) lightboxVideo.pause();
       lightboxModal.classList.add('opacity-0');
       setTimeout(() => {
         lightboxModal.classList.remove('flex');
         lightboxModal.classList.add('hidden');
         lightboxImage.src = '';
+        if (lightboxVideo) {
+          lightboxVideo.removeAttribute('src');
+          lightboxVideo.load();
+          lightboxVideo.classList.add('hidden');
+        }
+        isLightboxVideo = false;
         zoomScale = 1;
         panX = 0;
         panY = 0;
