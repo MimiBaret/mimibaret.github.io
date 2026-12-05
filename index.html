@@ -413,16 +413,15 @@
               <figure data-carousel-slide
                       class="flex flex-col group">
                 <div class="h-[380px] sm:h-[520px] lg:h-[640px] rounded-2xl bg-brand-blush/30 p-3 sm:p-5 flex items-center justify-center transition-all duration-300 group-hover:shadow-xl relative overflow-hidden">
-                  <video controls
-                         playsinline
-                         preload="metadata"
-                         aria-label="Vidéo présentée durant les portes ouvertes de l’Université Laval"
-                         title="Vidéo présentée durant les portes ouvertes de l’Université Laval"
-                         class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl block bg-black">
-                    <source src="assets/Vidéo_Maquettes_Interface.mp4" type="video/mp4">
-                  </video>
+                  <iframe src="https://www.youtube.com/embed/pIbhPoAH4DM?rel=0&enablejsapi=1"
+                          data-youtube-embed
+                          title="Vidéo présentée durant les portes ouvertes de l’Université Laval"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerpolicy="strict-origin-when-cross-origin"
+                          allowfullscreen
+                          class="w-full aspect-video max-h-full rounded-xl block bg-black border-0"></iframe>
                   <button type="button"
-                          onclick="openLightbox('Vidéo présentée durant les portes ouvertes de l’Université Laval', 'Vidéo présentée durant les portes ouvertes de l’Université Laval', 'Réalisée par Maëli Morneau', 'assets/Vidéo_Maquettes_Interface.mp4')"
+                          onclick="openLightbox('Vidéo présentée durant les portes ouvertes de l’Université Laval', 'Vidéo présentée durant les portes ouvertes de l’Université Laval', 'Réalisée par Maëli Morneau', 'https://youtu.be/pIbhPoAH4DM')"
                           aria-label="Agrandir la vidéo"
                           title="Agrandir la vidéo"
                           class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-brand-pink shadow-md cursor-pointer focus:outline-none focus:opacity-100">
@@ -1195,6 +1194,12 @@
                class="max-w-full max-h-full w-auto h-auto object-contain pointer-events-none will-change-transform">
           <video id="lightboxVideo" controls playsinline
                  class="hidden max-w-full max-h-full w-auto h-auto object-contain bg-black"></video>
+          <iframe id="lightboxYoutube"
+                  title="Vidéo YouTube agrandie"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  class="hidden w-full h-full max-w-full max-h-full bg-black border-0"></iframe>
 
           <!-- Barre d'outils de zoom -->
           <div id="lightboxZoomControls"
@@ -1233,6 +1238,16 @@
     // Carrousels d'images (Sections 03 et 04)
     const carouselIndices = {};
 
+    function pauseCarouselMedia(container) {
+      if (!container) return;
+      container.querySelectorAll('video').forEach((video) => video.pause());
+      container.querySelectorAll('iframe[data-youtube-embed]').forEach((iframe) => {
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
+        }
+      });
+    }
+
     function showCarouselSlide(carouselId, index) {
       const carousel = document.getElementById(carouselId);
       if (!carousel) return;
@@ -1244,7 +1259,7 @@
         const isHidden = i !== nextIndex;
         slide.classList.toggle('hidden', isHidden);
         if (isHidden) {
-          slide.querySelectorAll('video').forEach((video) => video.pause());
+          pauseCarouselMedia(slide);
         }
       });
     }
@@ -1311,6 +1326,7 @@
     const lightboxViewport = document.getElementById('lightboxViewport');
     const lightboxImage = document.getElementById('lightboxImage');
     const lightboxVideo = document.getElementById('lightboxVideo');
+    const lightboxYoutube = document.getElementById('lightboxYoutube');
     const lightboxZoomControls = document.getElementById('lightboxZoomControls');
     const lightboxTag = document.getElementById('lightboxTag');
     const lightboxTitle = document.getElementById('lightboxTitle');
@@ -1456,18 +1472,44 @@
       lightboxViewport.addEventListener('pointercancel', endPan);
     }
 
+    function getYoutubeEmbedUrl(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return match ? `https://www.youtube.com/embed/${match[1]}?rel=0&enablejsapi=1` : null;
+    }
+
     function openLightbox(tag, title, desc, mediaUrl) {
       if (!lightboxModal) return;
       lightboxTag.textContent = tag;
       if (lightboxTitle) lightboxTitle.textContent = title;
       lightboxDesc.textContent = desc;
 
-      isLightboxVideo = /\.(mp4|webm|ogg)$/i.test(mediaUrl);
+      const youtubeEmbedUrl = getYoutubeEmbedUrl(mediaUrl);
+      const isLocalVideo = /\.(mp4|webm|ogg)$/i.test(mediaUrl);
+      isLightboxVideo = Boolean(youtubeEmbedUrl || isLocalVideo);
 
-      if (isLightboxVideo && lightboxVideo) {
-        document.querySelectorAll('[data-carousel] video').forEach((video) => video.pause());
+      if (youtubeEmbedUrl && lightboxYoutube) {
+        document.querySelectorAll('[data-carousel]').forEach((carousel) => pauseCarouselMedia(carousel));
         lightboxImage.classList.add('hidden');
         lightboxImage.src = '';
+        if (lightboxVideo) {
+          lightboxVideo.pause();
+          lightboxVideo.removeAttribute('src');
+          lightboxVideo.load();
+          lightboxVideo.classList.add('hidden');
+        }
+        if (lightboxZoomControls) lightboxZoomControls.classList.add('hidden');
+        lightboxViewport.classList.remove('cursor-zoom-in', 'cursor-grab', 'cursor-grabbing');
+        lightboxYoutube.src = youtubeEmbedUrl;
+        lightboxYoutube.classList.remove('hidden');
+      } else if (isLocalVideo && lightboxVideo) {
+        document.querySelectorAll('[data-carousel]').forEach((carousel) => pauseCarouselMedia(carousel));
+        lightboxImage.classList.add('hidden');
+        lightboxImage.src = '';
+        if (lightboxYoutube) {
+          lightboxYoutube.src = '';
+          lightboxYoutube.classList.add('hidden');
+        }
         if (lightboxZoomControls) lightboxZoomControls.classList.add('hidden');
         lightboxViewport.classList.remove('cursor-zoom-in', 'cursor-grab', 'cursor-grabbing');
         lightboxVideo.src = mediaUrl;
@@ -1478,6 +1520,10 @@
           lightboxVideo.removeAttribute('src');
           lightboxVideo.load();
           lightboxVideo.classList.add('hidden');
+        }
+        if (lightboxYoutube) {
+          lightboxYoutube.src = '';
+          lightboxYoutube.classList.add('hidden');
         }
         lightboxImage.classList.remove('hidden');
         lightboxImage.src = mediaUrl;
@@ -1500,6 +1546,9 @@
     function closeLightbox() {
       if (!lightboxModal) return;
       if (lightboxVideo) lightboxVideo.pause();
+      if (lightboxYoutube && lightboxYoutube.contentWindow) {
+        lightboxYoutube.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
+      }
       lightboxModal.classList.add('opacity-0');
       setTimeout(() => {
         lightboxModal.classList.remove('flex');
@@ -1509,6 +1558,10 @@
           lightboxVideo.removeAttribute('src');
           lightboxVideo.load();
           lightboxVideo.classList.add('hidden');
+        }
+        if (lightboxYoutube) {
+          lightboxYoutube.src = '';
+          lightboxYoutube.classList.add('hidden');
         }
         isLightboxVideo = false;
         zoomScale = 1;
